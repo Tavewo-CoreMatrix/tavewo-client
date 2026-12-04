@@ -127,6 +127,12 @@ export default function RespondrLanding() {
               </div>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <Link to="/respondralert/plans" className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 font-semibold text-white hover:bg-brand-dark">
+              Choose or manage your plan
+            </Link>
+            <p className="mt-2 text-sm text-slate-500">Sign in with your respondRalert account. Your plan turns on in the app straight away.</p>
+          </div>
         </div>
       </section>
 

@@ -17,7 +17,10 @@ import RespondrDeleteAccount from "./pages/RespondrDeleteAccount";
 import RespondrLanding from "./pages/RespondrLanding";
 import RespondrFaq from "./pages/RespondrFaq";
 import Lenis from "lenis"
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
+
+// Loaded only on the Plans page, so the rest of the site stays light.
+const RespondrPlans = lazy(() => import("./pages/RespondrPlans"));
 
 function App() {
   useEffect(() => {
@@ -59,6 +62,7 @@ function App() {
             <Route path="/admin/contacts" element={<AdminContacts />} />
             <Route path="/respondralert" element={<RespondrLanding />} />
             <Route path="/respondralert/faq" element={<RespondrFaq />} />
+            <Route path="/respondralert/plans" element={<Suspense fallback={null}><RespondrPlans /></Suspense>} />
             <Route path="/respondr/privacy" element={<RespondrPrivacy />} />
             <Route path="/respondr/delete-account" element={<RespondrDeleteAccount />} />
           </Routes>

@@ -60,3 +60,10 @@ export function loadMetaPixel() {
 export function trackLead(service) {
   if (PIXEL_ID && window.fbq) window.fbq("track", "Lead", { content_category: service });
 }
+
+// A completed respondRalert plan payment (Plans page), so ads can count sales.
+export function trackPurchase(valueNaira, plan) {
+  if (PIXEL_ID && window.fbq) {
+    window.fbq("track", "Purchase", { currency: "NGN", value: valueNaira || 0, content_name: plan || "respondralert" });
+  }
+}

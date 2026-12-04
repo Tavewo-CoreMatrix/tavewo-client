@@ -12,7 +12,26 @@
   --color-footer-dark: #6E9FD4;
   --color-eyebrow: #9CC1EE;
   --color-ink: #14213D;
+
+  /* respondRalert app colours (respondr src/global.css), used by the Plans page */
+  --color-rr-primary: #E50412;
+  --color-rr-heading: #062C6A;
+  --color-rr-ink: #222222;
+  --color-rr-muted: #5B6472;
+  --color-rr-faint: #94A3B8;
+  --color-rr-line: #E5E7EB;
+  --color-rr-soft: #F7F8FB;
+  --color-rr-danger: #B8030E;
+  --color-rr-success: #1F6B35;
+  --font-rr: "ValleySans", "Poppins", "Segoe UI", sans-serif;
+  --font-rr-heading: "Poppins", "Segoe UI", sans-serif;
 }
+
+/* The respondRalert app's own typeface, for the Plans page */
+@font-face { font-family: "ValleySans"; src: url("/fonts/ValleySans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "ValleySans"; src: url("/fonts/ValleySans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "ValleySans"; src: url("/fonts/ValleySans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "ValleySans"; src: url("/fonts/ValleySans-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
 body {
   font-family: var(--font-sans);
