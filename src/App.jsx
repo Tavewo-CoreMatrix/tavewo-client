@@ -16,6 +16,7 @@ import RespondrPrivacy from "./pages/RespondrPrivacy";
 import RespondrDeleteAccount from "./pages/RespondrDeleteAccount";
 import RespondrLanding from "./pages/RespondrLanding";
 import RespondrFaq from "./pages/RespondrFaq";
+import TavelinkLanding from "./pages/TavelinkLanding";
 import Lenis from "lenis"
 import { Suspense, lazy, useEffect } from "react";
 
@@ -61,6 +62,7 @@ function App() {
             <Route path="/corematrix" element={<CoreMatrixLanding />} />
             <Route path="/admin/contacts" element={<AdminContacts />} />
             <Route path="/respondralert" element={<RespondrLanding />} />
+            <Route path="/tavelink" element={<TavelinkLanding />} />
             <Route path="/respondralert/faq" element={<RespondrFaq />} />
             <Route path="/respondralert/plans" element={<Suspense fallback={null}><RespondrPlans /></Suspense>} />
             <Route path="/respondr/privacy" element={<RespondrPrivacy />} />

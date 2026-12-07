@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Check, ChevronDown, ExternalLink } from "lucide-react";
 import HeroBanner from "../components/HeroBanner";
 import Reveal from "../components/Reveal";
 import { MotionButton, MotionDiv, buttonHover, cardHover, cardHover2 } from "../lib/motion";
@@ -18,6 +18,8 @@ const products = [
     id: "respondralert",
     category: "Emergency Operations Platform",
     title: "respondRalert",
+    logo: { src: "/images/respondralert-logo.webp", width: 180, height: 128, className: "h-20 w-auto" },
+    page: "/respondralert",
     tagline: "Silent when danger is watching. Unstoppable when help is needed.",
     desc: "respondRalert is an innovative emergency response and personal safety mobile application designed to provide individuals with immediate access to help during emergencies. The platform leverages location-based technology, real-time communication, discreet activation methods, and intelligent alert systems to bridge the gap between people in distress, emergency service providers, and trusted contacts. Its mission is to improve response times, enhance public safety, and ensure that users can quickly and — when necessary, silently — access assistance and preserve evidence of an incident, regardless of their location or internet connectivity.",
     featuresHeading: "Key Features",
@@ -66,8 +68,9 @@ const products = [
       "Recognize discreet physical or timed triggers — such as a button sequence, a shake, or an unattended countdown — and respond without requiring the user to visibly interact with the app.",
       "Continuously encrypt and back up video, audio, and GPS logs to a secure cloud vault throughout an active incident.",
     ],
+    secondary: { label: "Request Demo", to: "/contact" },
     closingStatement: "By combining accessibility, discreet activation, intelligent emergency response features, tamper-proof evidence preservation, and both online and offline support mechanisms, respondRalert delivers a comprehensive emergency safety solution tailored to diverse user needs and operational environments.",
-    cta: "Request Demo",
+    cta: "Learn More",
   },
   {
     id: "coreprep",
@@ -100,16 +103,20 @@ const products = [
   {
     id: "tavelink",
     category: "Professional Network",
-    comingSoon: true,
+    launch: "Launching 16 December 2026",
     title: "TaveLink",
-    desc: "TAVEWO's upcoming professional network and job-matching platform — connecting enterprise talents across Nigeria and beyond.",
+    logo: { src: "/images/tavelink-logo.png", width: 567, height: 112, className: "h-10 w-auto" },
+    page: "/tavelink",
+    tagline: "Real jobs. Verified employers. Across the South-West.",
+    desc: "TaveLink is TAVEWO's job-matching platform. Every employer is checked before their jobs go live, every job shows the pay, and it is free for job seekers. Launching in Ibadan, Lagos, Abeokuta and Ota.",
     features: [
-      "Verified Professional Profiles",
-      "Proximity-Based Matching",
-      "Talent Matching",
-      "Side-Hustle Gig Hub",
+      "Verified Employers",
+      "Pay Shown on Every Job",
+      "Free CV Builder",
+      "Free for Job Seekers",
     ],
-    cta: "Coming Soon",
+    cta: "Learn More",
+    secondary: { label: "Visit tavelink.com", href: "https://www.tavelink.com" },
   },
 ];
 
@@ -199,11 +206,9 @@ function ProductCard({ p }) {
   const [expanded, setExpanded] = useState(false);
 
   const handleCTA = () => {
-    // For "Request Demo" buttons, navigate to contact page
-    if (p.cta === "Request Demo") {
-      navigate("/contact");
-    }
-    // Add other CTA handlers as needed
+    // A product with its own page opens it; "Request Demo" goes to Contact.
+    if (p.page) navigate(p.page);
+    else if (p.cta === "Request Demo") navigate("/contact");
   };
 
   return (
@@ -219,9 +224,20 @@ function ProductCard({ p }) {
         }`}
       >
       <div>
+        {p.logo && (
+          <img
+            src={p.logo.src}
+            alt=""
+            width={p.logo.width}
+            height={p.logo.height}
+            loading="lazy"
+            className={`mb-5 ${p.logo.className}`}
+          />
+        )}
         <p className="text-brand font-semibold mb-2">
           CoreMatrix · {p.category}
           {p.comingSoon && " · Coming Soon"}
+          {p.launch && ` · ${p.launch}`}
         </p>
         <h2 className="text-3xl font-extrabold mb-2">{p.title}</h2>
         {p.tagline ? (
@@ -240,6 +256,27 @@ function ProductCard({ p }) {
         >
           {p.cta} <ArrowRight size={18} />
         </MotionButton>
+        {p.secondary && (
+          <div className="mt-4">
+            {p.secondary.href ? (
+              <a
+                href={p.secondary.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-brand hover:text-brand-dark underline underline-offset-4"
+              >
+                {p.secondary.label} <ExternalLink size={16} />
+              </a>
+            ) : (
+              <Link
+                to={p.secondary.to}
+                className="inline-flex items-center gap-1.5 font-semibold text-brand hover:text-brand-dark underline underline-offset-4"
+              >
+                {p.secondary.label}
+              </Link>
+            )}
+          </div>
+        )}
       </div>
       <div>
         <p className="text-slate-600 leading-relaxed mb-0">{p.desc}</p>
