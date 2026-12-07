@@ -1,7 +1,7 @@
 import { SUPPORT, telHref } from "../lib/support";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { AlarmClock, Archive, BellRing, EyeOff, HeartPulse, MapPin, Phone, ShieldCheck, Smartphone, Users } from "lucide-react";
+import { AlarmClock, Archive, BellRing, Building2, EyeOff, GraduationCap, HeartPulse, Home, KeyRound, Lock, Mail, MapPin, Phone, ShieldCheck, Smartphone, Trash2, Truck, Users } from "lucide-react";
 import HeroBanner from "../components/HeroBanner";
 import Reveal from "../components/Reveal";
 
@@ -30,6 +30,42 @@ const PLANS = [
   { name: "Family", price: "₦5,000 a month", sub: "or ₦50,000 a year", points: ["Cover your household", "Recordings kept 6 months", "Everything in Personal"] },
   { name: "NYSC corps members", price: "From ₦1,250 a month", sub: "or ₦10,000 once for 12 months", points: ["For your service year", "Everything in Personal"] },
 ];
+
+// Who else uses it: organisations that look after people.
+const ORGS = [
+  { icon: Building2, title: "Companies", text: "Field staff, drivers and people who travel or work late." },
+  { icon: GraduationCap, title: "Schools and universities", text: "Students and staff on campus and on the way home." },
+  { icon: Home, title: "Estates and residents' associations", text: "Residents and their families." },
+  { icon: Truck, title: "Logistics and transport", text: "Riders and drivers out on the road." },
+];
+
+const PRIVACY = [
+  { icon: KeyRound, text: "Only your PIN can cancel an alert, so nobody can switch it off for you." },
+  { icon: Lock, text: "Your recordings stay private in your account." },
+  { icon: HeartPulse, text: "Medical details are only shared if you choose to add them." },
+  { icon: Trash2, text: "You can delete your account and data at any time." },
+];
+
+// An example of the email a trusted contact receives (the wording the app
+// sends; the name, time and place here are made up).
+function AlertEmailExample() {
+  return (
+    <div className="overflow-hidden rounded-2xl bg-white text-left shadow-lg ring-1 ring-slate-200">
+      <div className="border-b border-slate-200 bg-slate-50 px-5 py-3 text-sm">
+        <p className="flex items-center gap-2 font-semibold text-ink"><Mail size={16} className="text-brand" /> SOS alert from Tolu Adeyemi at 9:42 PM</p>
+        <p className="mt-0.5 text-slate-500">From: respondRalert · To: you</p>
+      </div>
+      <div className="space-y-3 px-5 py-5 text-slate-700">
+        <p>Hi Kemi,</p>
+        <p><strong>Tolu Adeyemi</strong> just triggered an SOS alert on respondRalert.</p>
+        <p>Last known location: Ring Road, Ibadan</p>
+        <p>Medical details are shared in the respondRalert app. Open the respondRalert app and tap this alert to view them.</p>
+        <p><span className="font-semibold text-brand underline underline-offset-4">View on Google Maps</span></p>
+        <p className="text-sm text-slate-500">This is an automated alert. Please try to reach them, or contact local emergency services if you can&apos;t.</p>
+      </div>
+    </div>
+  );
+}
 
 function PlayButton({ className = "" }) {
   return PLAY_URL ? (
@@ -110,6 +146,39 @@ export default function RespondrLanding() {
       </section>
 
       <section className="px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+          <Reveal>
+            <h2 className="text-2xl font-extrabold text-ink md:text-4xl">What your contacts see</h2>
+            <p className="mt-4 text-slate-600">
+              The moment you press SOS, each trusted contact gets an email with your name, where you are and a map link.
+              Contacts who have the app also get a notification, and updates while the alert is active.
+            </p>
+            <p className="mt-3 text-sm text-slate-500">Example only: names, time and place are made up.</p>
+          </Reveal>
+          <Reveal>
+            <AlertEmailExample />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-navy px-5 py-16 text-white md:px-8 md:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-center text-2xl font-extrabold md:text-4xl">Your safety and your privacy</h2>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+            {PRIVACY.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-start gap-3 rounded-2xl bg-white/5 p-5 ring-1 ring-white/15">
+                <Icon size={22} className="mt-0.5 shrink-0 text-eyebrow" />
+                <span className="text-slate-200">{text}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center">
+            <Link to="/respondr/privacy" className="font-semibold text-white underline underline-offset-4">Read the Privacy Policy</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-2xl font-extrabold text-ink md:text-4xl">Plans</h2>
           <p className="mt-3 text-center text-slate-600">Paid securely through Paystack.</p>
@@ -136,7 +205,30 @@ export default function RespondrLanding() {
         </div>
       </section>
 
-      <section className="px-5 pb-16 md:px-8 md:pb-20">
+      <section className="bg-brand-light px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-center text-2xl font-extrabold text-ink md:text-4xl">For organisations</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">
+            Looking after staff, students or residents? We can set up respondRalert for your group and show you how it works.
+          </p>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ORGS.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="h-full rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+                <Icon size={26} className="text-brand" />
+                <h3 className="mt-3 text-lg font-bold text-ink">{title}</h3>
+                <p className="mt-2 text-slate-600">{text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 font-semibold text-white hover:bg-brand-dark">
+              Request a demo
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-3xl rounded-2xl bg-amber-50 p-6 ring-1 ring-amber-200">
           <h2 className="flex items-center gap-2 text-lg font-bold text-amber-900"><Phone size={20} /> In immediate danger? Call 112 first.</h2>
           <p className="mt-2 text-amber-900">

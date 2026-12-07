@@ -59,7 +59,7 @@ const ecosystemLinks = [
   { label: "respondRalert", to: "/respondralert" },
   { label: "respondRalert FAQ", to: "/respondralert/faq" },
   { label: "CorePrep", to: "/products#coreprep" },
-  { label: "TaveLink", to: "/products#tavelink" },
+  { label: "TaveLink", to: "/tavelink" },
   { label: "Technology", to: "/division#corematrix" },
 ];
 
