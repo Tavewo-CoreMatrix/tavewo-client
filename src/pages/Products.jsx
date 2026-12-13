@@ -68,7 +68,7 @@ const products = [
       "Recognize discreet physical or timed triggers — such as a button sequence, a shake, or an unattended countdown — and respond without requiring the user to visibly interact with the app.",
       "Continuously encrypt and back up video, audio, and GPS logs to a secure cloud vault throughout an active incident.",
     ],
-    secondary: { label: "Request Demo", to: "/contact" },
+    secondary: { label: "Request Demo", to: "/respondralert/demo" },
     closingStatement: "By combining accessibility, discreet activation, intelligent emergency response features, tamper-proof evidence preservation, and both online and offline support mechanisms, respondRalert delivers a comprehensive emergency safety solution tailored to diverse user needs and operational environments.",
     cta: "Learn More",
   },
