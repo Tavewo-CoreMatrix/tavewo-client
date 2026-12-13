@@ -221,7 +221,7 @@ export default function RespondrLanding() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link to="/contact" className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 font-semibold text-white hover:bg-brand-dark">
+            <Link to="/respondralert/demo" className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 font-semibold text-white hover:bg-brand-dark">
               Request a demo
             </Link>
           </div>
