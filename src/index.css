@@ -37,3 +37,19 @@ body {
   font-family: var(--font-sans);
   color: var(--color-ink);
 }
+
+/* TaveLink brand colours (TaveLink colour codes, Dec 2026): navy #001f53,
+   green #00a139. Only the /tavelink page uses this. Text and buttons use a
+   darker green (#007f2d) so white or green text stays readable. */
+.tavelink-theme {
+  --color-navy: #001f53;
+  --color-navy-light: #0a2a63;
+  --color-ink: #001f53;
+  --color-brand: #00a139;
+  --color-brand-dark: #007f2d;
+  --color-brand-light: #e6f6ec;
+  --color-eyebrow: #7fd9a0;
+}
+.tavelink-theme .text-brand {
+  color: #007f2d;
+}

@@ -24,11 +24,33 @@ const EMPLOYERS = [
   { icon: Briefcase, title: "Manage applications", text: "See who applied to each job and keep your hiring in one place." },
 ];
 
+// The TaveLink logo animation (from the brand pack). Plays once, muted, and
+// stops on the logo. People who ask for less motion see the logo only.
+function TavelinkIntro() {
+  const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const size = "block h-auto w-[300px] md:w-[400px] aspect-video";
+  if (still) {
+    return <img src="/images/tavelink-intro-poster.jpg" alt="TaveLink: Smart Hiring. Better Opportunities." width="1280" height="720" className={size} />;
+  }
+  return (
+    <video
+      className={size}
+      src="/images/tavelink-intro.mp4"
+      poster="/images/tavelink-intro-poster.jpg"
+      autoPlay
+      muted
+      playsInline
+      preload="auto"
+      aria-label="TaveLink: Smart Hiring. Better Opportunities."
+    />
+  );
+}
+
 function SiteButton({ path = "", children, variant = "light" }) {
   const styles =
     variant === "light"
       ? "bg-white text-ink hover:bg-brand-light"
-      : "bg-brand text-white hover:bg-brand-dark";
+      : "bg-brand-dark text-white hover:bg-navy";
   return (
     <a
       href={`${SITE}${path}`}
@@ -51,11 +73,11 @@ export default function TavelinkLanding() {
   }, []);
 
   return (
-    <main>
+    <main className="tavelink-theme">
       <HeroBanner
         logo={
-          <span className="inline-flex rounded-2xl bg-white px-6 py-4 shadow-lg">
-            <img src="/images/tavelink-logo.png" alt="TaveLink" width="567" height="112" className="h-auto w-[180px] md:w-[220px]" />
+          <span className="inline-flex overflow-hidden rounded-2xl bg-white shadow-lg">
+            <TavelinkIntro />
           </span>
         }
         eyebrow="by CoreMatrix, a division of TAVEWO Ventures Ltd"
