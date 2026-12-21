@@ -121,7 +121,7 @@ const articles = [
     oldSlugs: ["respondralert-app-launching-soon"],
     title: "respondRalert and TaveLink Are Now Live.",
     category: "Technology news",
-    image: "/images/respondRalert.png",
+    image: "/images/news-now-live.jpg",
     publishedAt: "2026-12-21",
     featured: true,
     excerpt: "respondRalert is now on Google Play, and TaveLink is now live in Ibadan, Lagos, Abeokuta and Ota.",
