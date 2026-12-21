@@ -59,6 +59,22 @@ export default function NewsArticle() {
               </p>
             ))}
           </div>
+
+          {article.links?.length > 0 && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {article.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-xl bg-brand px-5 py-3 font-semibold text-white hover:opacity-90"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          )}
         </Reveal>
       </article>
 

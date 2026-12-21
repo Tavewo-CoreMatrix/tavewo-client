@@ -105,7 +105,6 @@ const articles = [
     category: "Company news",
     image: "/images/Internship-news.jpg",
     publishedAt: "2026-08-25",
-    featured: true,
     excerpt:"Tavewo Ventures Ltd is expanding its team and inviting passionate young professionals across Nigeria to apply for its nationwide internship program.",
     content: [
       "Tavewo Ventures Ltd has officially opened applications for its 2026 Internship Program, welcoming talented and ambitious individuals from across Nigeria to join its growing team and gain hands-on industry experience.",
@@ -117,26 +116,32 @@ const articles = [
     ],
   },
   {
-    slug: "respondralert-app-launching-soon",
-    title: "respondRalert App Launching Soon on Google Play Store.",
+    slug: "respondralert-and-tavelink-now-live",
+    // The old "launching soon" story now opens this one.
+    oldSlugs: ["respondralert-app-launching-soon"],
+    title: "respondRalert and TaveLink Are Now Live.",
     category: "Technology news",
     image: "/images/respondRalert.png",
-    publishedAt: "2026-08-26",
-    excerpt:"respondRalert, TAVEWO Ventures' emergency response and public safety platform, will officially launch on the Google Play Store on September 30, 2026.",
+    publishedAt: "2026-12-21",
+    featured: true,
+    excerpt: "respondRalert is now on Google Play, and TaveLink is now live in Ibadan, Lagos, Abeokuta and Ota.",
     content: [
-      "TAVEWO Ventures has announced the official launch date for respondRalert, its technology-driven emergency response and public safety application, which will be available for download on the Google Play Store starting September 30, 2026.",
-      "respondRalert is designed to help individuals and communities respond faster during emergencies by connecting users with nearby emergency services, trusted contacts, and real-time location-based assistance through a secure and intuitive mobile experience.",
-      "The launch marks a major milestone in TAVEWO Ventures' mission to build technology solutions that improve safety, mobility, and everyday life across Nigeria. The initial Android release will make respondRalert accessible to users nationwide, with additional platform enhancements and future releases already in the product roadmap.",
-      "As the countdown to launch begins, TAVEWO Ventures encourages users to stay connected through its official channels for launch updates, feature announcements, and early onboarding information ahead of September 30, 2026."
+      "TAVEWO Ventures Ltd has launched two products built by CoreMatrix, its technology division: the respondRalert personal safety app and the TaveLink job-matching platform.",
+      "respondRalert is now available on Google Play. With one tap, it sends your live location to the people you trust, records what is happening and keeps watch on risky trips with a Safety Timer. It is free to start, with paid Personal and Family plans for extra features. An iPhone version is coming soon to the App Store.",
+      "TaveLink is now live in Ibadan, Lagos, Abeokuta and Ota. Every employer is checked before their jobs go live, and every job shows the pay. It is free for job seekers, who can also build a CV at no cost. Until 16 March 2027, every verified business can post its first job free.",
+      "Both products are part of TAVEWO Ventures' work to build practical technology for everyday life in Nigeria.",
+    ],
+    links: [
+      { label: "Get respondRalert on Google Play", href: "https://play.google.com/store/apps/details?id=com.tavewo.respondr" },
+      { label: "Visit tavelink.com", href: "https://www.tavelink.com" },
     ],
   },
-  
 ];
 
 export default articles;
 
 export function getArticleBySlug(slug) {
-  return articles.find((a) => a.slug === slug);
+  return articles.find((a) => a.slug === slug || a.oldSlugs?.includes(slug));
 }
 
 export function getArticlesByCategory(category) {
