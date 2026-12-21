@@ -5,9 +5,9 @@ import { AlarmClock, Archive, BellRing, Building2, EyeOff, GraduationCap, HeartP
 import HeroBanner from "../components/HeroBanner";
 import Reveal from "../components/Reveal";
 
-// Google Play link. Leave empty until the app is published: the button
-// then says "Coming soon to Google Play".
-const PLAY_URL = "";
+// Google Play link (public since December 2026). Empty shows
+// "Coming soon to Google Play" instead.
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.tavewo.respondr";
 
 const FEATURES = [
   { icon: BellRing, title: "SOS in one tap", text: "Alerts your trusted contacts with your live location, by email and app notification." },
