@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { BadgeCheck, Banknote, Briefcase, ExternalLink, FileText, Gift, MapPin, Search, UserCheck } from "lucide-react";
 import HeroBanner from "../components/HeroBanner";
-import Reveal from "../components/Reveal";
+import Reveal from "../components/Reveal";import QrCard from "../components/QrCard";
+
 
 // TaveLink lives at tavelink.com. This page introduces it and sends
 // people there.
@@ -62,7 +63,7 @@ export default function TavelinkLanding() {
         subtitle="TaveLink connects job seekers with checked, genuine employers. Every job shows the pay, and it is free for job seekers."
       >
         <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/25">
-          Launching 16 December 2026
+          Now live
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <SiteButton path="/find-jobs">Find jobs</SiteButton>
@@ -74,6 +75,9 @@ export default function TavelinkLanding() {
           >
             Hire talent <ExternalLink size={18} />
           </a>
+        </div>
+        <div className="mt-8 flex justify-center">
+          <QrCard name="tavelink" svg="/images/qr-tavelink.svg" png="/images/qr-tavelink.png" caption="Opens tavelink.com." />
         </div>
       </HeroBanner>
 

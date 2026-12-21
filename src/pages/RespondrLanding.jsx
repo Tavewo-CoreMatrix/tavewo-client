@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { AlarmClock, Archive, BellRing, Building2, EyeOff, GraduationCap, HeartPulse, Home, KeyRound, Lock, Mail, MapPin, Phone, ShieldCheck, Smartphone, Trash2, Truck, Users } from "lucide-react";
 import HeroBanner from "../components/HeroBanner";
 import Reveal from "../components/Reveal";
+import QrCard from "../components/QrCard";
 
 // Google Play link (public since December 2026). Empty shows
 // "Coming soon to Google Play" instead.
@@ -103,6 +104,9 @@ export default function RespondrLanding() {
           <Link to="/respondralert/faq" className="inline-flex items-center rounded-xl px-6 py-3.5 font-semibold text-white ring-1 ring-white/40 hover:bg-white/10">
             Questions and answers
           </Link>
+        </div>
+        <div className="mt-8 flex justify-center">
+          <QrCard name="respondralert" svg="/images/qr-respondralert.svg" png="/images/qr-respondralert.png" caption="Opens respondRalert on Google Play." />
         </div>
       </HeroBanner>
 
