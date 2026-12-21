@@ -75,7 +75,7 @@ const products = [
   {
     id: "tavelink",
     category: "Professional Network",
-    launch: "Launching 16 December 2026",
+    launch: "Now on Google Play",
     title: "TaveLink",
     logo: { src: "/images/tavelink-logo.png", width: 567, height: 112, className: "h-10 w-auto" },
     page: "/tavelink",
