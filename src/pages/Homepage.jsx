@@ -51,9 +51,9 @@ const products = [
     to: "/products#verscar",
   },
   {
-    label: "Emergency Operations",
+    label: "Personal Safety",
     name: "respondRalert",
-    desc: "Silent SOS activation, live location and audio streaming, and tamper-proof evidence capture — for individuals, teams, and institutions.",
+    desc: "Silent SOS, live location sharing and audio evidence, sent to the people you trust. Now on Google Play.",
     cta: "Learn more",
     to: "/products#respondralert",
   },

@@ -495,7 +495,7 @@ function Plans({ session, onSignOut }) {
         <ul className="mt-3 space-y-3.5">
           <CheckRow>SOS trigger: button, shake, duress PIN, safety timer</CheckRow>
           <CheckRow>Live location sharing and up to 2 trusted contacts</CheckRow>
-          <CheckRow>Email alerts, incident history, nearby responders</CheckRow>
+          <CheckRow>Email alerts, incident history, nearby police and hospitals</CheckRow>
         </ul>
       </Card>
     </>
