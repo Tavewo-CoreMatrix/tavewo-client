@@ -68,7 +68,7 @@ const STEPS = [
 
 const BUILT = [
   { name: "respondRalert", text: "A personal safety app that sends an SOS with your location to trusted contacts, with plans paid through Paystack." },
-  { name: "TaveLink", text: "A professional network and job-matching platform connecting talent across Nigeria. Launching December 2026." },
+  { name: "TaveLink", text: "A job-matching platform with verified employers and the pay shown on every job. Live in Ibadan, Lagos, Abeokuta and Ota." },
 ];
 
 const EMPTY = {

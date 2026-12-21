@@ -105,6 +105,7 @@ export default function RespondrLanding() {
             Questions and answers
           </Link>
         </div>
+        <p className="mt-4 text-sm text-slate-300">iPhone: coming soon to the App Store.</p>
         <div className="mt-8 flex justify-center">
           <QrCard name="respondralert" svg="/images/qr-respondralert.svg" png="/images/qr-respondralert.png" caption="Opens respondRalert on Google Play." />
         </div>
