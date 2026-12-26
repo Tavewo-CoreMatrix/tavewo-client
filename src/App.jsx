@@ -23,6 +23,7 @@ import { Suspense, lazy, useEffect } from "react";
 
 // Loaded only on the Plans page, so the rest of the site stays light.
 const RespondrPlans = lazy(() => import("./pages/RespondrPlans"));
+const RespondrLive = lazy(() => import("./pages/RespondrLive"));
 
 function App() {
   useEffect(() => {
@@ -69,6 +70,12 @@ function App() {
             <Route path="/respondralert/plans" element={<Suspense fallback={null}><RespondrPlans /></Suspense>} />
             <Route path="/respondr/privacy" element={<RespondrPrivacy />} />
             <Route path="/respondr/delete-account" element={<RespondrDeleteAccount />} />
+            {/* Same pages under the app's name (Steve, 26 Dec 2026). The /respondr/ addresses stay: Google Play links to them. */}
+            <Route path="/respondralert/privacy" element={<RespondrPrivacy />} />
+            <Route path="/respondralert/delete-account" element={<RespondrDeleteAccount />} />
+            {/* Live location from an SOS alert's SMS or email. */}
+            <Route path="/r/:token" element={<Suspense fallback={null}><RespondrLive /></Suspense>} />
+            <Route path="/respondralert/live/:token" element={<Suspense fallback={null}><RespondrLive /></Suspense>} />
           </Routes>
         </main>
         <Footer />
