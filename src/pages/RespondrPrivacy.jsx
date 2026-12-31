@@ -57,6 +57,11 @@ const collectedInfo = [
     "If you enter a referral code during registration, we associate it with your account to track referrals, measure programme performance and calculate partner commissions. Referral codes cannot be changed after account creation",
     "Optional",
   ],
+  [
+    "Device advertising ID and app events (app opened, sign-up completed)",
+    "Shared with Meta (Facebook) to measure whether our ads lead people to install and sign up for respondRalert. Android only. Never includes your alerts, location, contacts, recordings or medical details",
+    "Android; you can reset or delete your advertising ID in your phone's settings",
+  ],
 ];
 
 export default function RespondrPrivacy() {
@@ -65,7 +70,7 @@ export default function RespondrPrivacy() {
       <HeroBanner
         eyebrow="TAVEWO Ventures Ltd."
         title="respondRalert Privacy Policy"
-        subtitle="Last updated: 10 November 2026"
+        subtitle="Last updated: 31 December 2026"
       />
 
       <main className="max-w-4xl mx-auto px-5 md:px-8 py-12 md:py-20">
@@ -112,8 +117,11 @@ export default function RespondrPrivacy() {
                 </table>
               </div>
               <p className="text-slate-600 leading-relaxed mt-6">
-                We do not use advertising, we do not sell your information, and the app contains no analytics or
-                advertising tracking tools.
+                We do not sell your information and we do not show ads in the app. On Android, the app uses Meta&apos;s
+                software kit only to measure our own ads: it tells Meta when the app is opened and when a sign-up is
+                completed, with your phone&apos;s advertising ID. Your alerts, location, contacts, recordings and medical
+                details are never shared with Meta. You can reset or delete your advertising ID at any time in your
+                phone&apos;s settings (Settings &gt; Google &gt; Ads).
               </p>
             </section>
           </Reveal>
@@ -154,7 +162,7 @@ export default function RespondrPrivacy() {
                     <strong className="text-navy">Service providers</strong> who process information for us, on our
                     instructions and under contract: Supabase (secure database, sign-in and file storage), Resend
                     (alert and account emails), Google (maps and nearby-places search), Expo, Apple and Google (push
-                    notifications), and Paystack (payments). Some of these providers store or process data outside
+                    notifications), Paystack (payments), and Meta (measuring our app ads on Android, as described in section 1). Some of these providers store or process data outside
                     Nigeria; where they do, we rely on the safeguards required by the NDPA, such as contractual
                     protections.
                   </>,
