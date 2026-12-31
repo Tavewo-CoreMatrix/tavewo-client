@@ -23,6 +23,21 @@ export const SHARE_PAGES = [
 <p><a href="${PLAY}">Get respondRalert on Google Play</a></p>
 </main>`,
   },
+  {
+    file: "corematrix.html",
+    path: "/corematrix",
+    title: "CoreMatrix | Software for Nigerian businesses",
+    description:
+      "We build the apps, websites and online stores your business runs on, and connect them to the systems you already use. Book a free conversation.",
+    image: "/images/corematrix-share.jpg",
+    android: false,
+    body: `<main style="font-family:Poppins,Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#062c6a">
+<h1>CoreMatrix: software for Nigerian businesses</h1>
+<p>CoreMatrix, a division of TAVEWO Ventures Ltd, builds the apps, websites and online stores your business runs on, and connects them to the systems you already use.</p>
+<ul><li>Websites and online stores</li><li>Mobile apps</li><li>Systems that talk to each other</li><li>Dashboards and reports</li></ul>
+<p><a href="${SITE}/contact">Book a free conversation</a></p>
+</main>`,
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -47,9 +62,13 @@ export function sharePageHtml(indexHtml, p) {
     `<meta name="twitter:title" content="${esc(p.title)}" />`,
     `<meta name="twitter:description" content="${esc(p.description)}" />`,
     `<meta name="twitter:image" content="${img}" />`,
-    `<meta property="al:android:package" content="com.tavewo.respondr" />`,
-    `<meta property="al:android:app_name" content="respondRalert" />`,
-    `<meta property="al:android:url" content="respondr://" />`,
+    ...(p.android === false
+      ? []
+      : [
+          `<meta property="al:android:package" content="com.tavewo.respondr" />`,
+          `<meta property="al:android:app_name" content="respondRalert" />`,
+          `<meta property="al:android:url" content="respondr://" />`,
+        ]),
   ].join("\n    ");
   const out = indexHtml
     .replace(/<title>[^<]*<\/title>/, head)

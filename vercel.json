@@ -5,6 +5,10 @@
       "destination": "/respondralert.html"
     },
     {
+      "source": "/corematrix",
+      "destination": "/corematrix.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
