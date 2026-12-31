@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/respondralert",
+      "destination": "/respondralert.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
