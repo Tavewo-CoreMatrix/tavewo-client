@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:live": "node scripts/check-respondr-live.mjs"
+    "test:live": "node scripts/check-respondr-live.mjs",
+    "test:share": "node scripts/check-share-pages.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
